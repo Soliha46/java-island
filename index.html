@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Island — Cozy Coding Adventure</title>
+  <!-- Friendly, rounded typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- =====================================================================
+       STYLE.CSS — COZY LOW-POLY ISLAND THEME & SOFT ROUNDED UI
+       ===================================================================== -->
+  <style>
+    :root {
+      --sky-top: #7dd3fc;
+      --sky-bottom: #e0f2fe;
+      --ocean: #0ea5e9;
+      --sand-light: #fef3c7;
+      --sand-warm: #fde68a;
+      --wood-light: #fffbeb;
+      --wood-border: #e7c697;
+      --wood-dark: #78350f;
+      --leaf-green: #22c55e;
+      --leaf-dark: #15803d;
+      --pip-cyan: #38bdf8;
+      --pip-pink: #f472b6;
+      --pip-white: #f8fafc;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --card-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
+      --font-title: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-code: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 55%, #bae6fd 100%);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       TOP COZY HEADER BAR
+       ===================================================================== */
+    .top-bar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--wood-border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-title {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--sand-light);
+      border: 2px solid var(--wood-border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--wood-dark);
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .p-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      transition: all 0.3s ease;
+    }
+
+    .p-dot.done {
+      background: var(--leaf-green);
+      transform: scale(1.15);
+    }
+
+    .p-dot.current {
+      background: var(--ocean);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Cozy Soft Buttons */
+    .cozy-btn {
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .cozy-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .cozy-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .cozy-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #fff;
+    }
+
+    .btn-warm {
+      background: #fef3c7;
+      color: var(--wood-dark);
+      border: 2px solid var(--wood-border);
+      box-shadow: 0 3px 0 var(--wood-border);
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--ink-soft);
+      box-shadow: none;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+      border-radius: 11px;
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER & VIEWS
+       ===================================================================== */
+    .main-wrap {
+      flex: 1;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: softPop 0.35s ease;
+    }
+
+    @keyframes softPop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       VIEW 1: INTERACTIVE LOW-POLY ISLAND WORLD MAP
+       ===================================================================== */
+    .map-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid var(--wood-border);
+      border-radius: 26px;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .map-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .map-intro h1 {
+      font-family: var(--font-title);
+      font-size: 1.7rem;
+      color: var(--wood-dark);
+    }
+
+    .map-intro p {
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .island-svg-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #60a5fa 0%, #38bdf8 55%, #0284c7 100%);
+      border: 3px solid #bae6fd;
+      box-shadow: inset 0 -10px 25px rgba(3, 105, 161, 0.25);
+    }
+
+    .island-svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Interactive Map Pin Styles */
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      transform-origin: center;
+    }
+
+    .map-pin:hover {
+      filter: brightness(1.06);
+    }
+
+    .map-pin.locked {
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .pin-pulse {
+      animation: pulsePin 2s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes pulsePin {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Gentle Toast Banner on Map */
+    .map-toast {
+      margin-top: 1rem;
+      padding: 0.8rem 1.1rem;
+      border-radius: 14px;
+      background: var(--sand-light);
+      border: 2px solid var(--wood-border);
+      color: var(--wood-dark);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* =====================================================================
+       VIEW 2: LOCATION 1 — WELCOME BEACH 4-STEP LESSON WORKSPACE
+       ===================================================================== */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    /* Left Side: Live Cozy Beach Scene + Pip Speech Bubble */
+    .scene-card {
+      background: #ffffff;
+      border: 3px solid var(--wood-border);
+      border-radius: 24px;
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .beach-viewport {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #bae6fd;
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 62%, #fde68a 62%, #fcd34d 100%);
+    }
+
+    .beach-viewport svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Pip Gentle Bobbing Animation */
+    .pip-body-anim {
+      animation: pipFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pipFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .pip-wave-arm {
+      transform-origin: 188px 185px;
+      transition: transform 0.3s ease;
+    }
+
+    .beach-viewport.celebrating .pip-wave-arm {
+      animation: pipWave 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes pipWave {
+      from { transform: rotate(-12deg); }
+      to { transform: rotate(28deg); }
+    }
+
+    /* Lighthouse Glow & Welcome Banner Unfurl */
+    .lighthouse-beam {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .beach-viewport.celebrating .lighthouse-beam {
+      opacity: 0.85;
+    }
+
+    .welcome-banner-group {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .beach-viewport.celebrating .welcome-banner-group {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pip Dialogue Card */
+    .pip-speech-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .pip-mini-badge {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+      border: 2px solid #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .pip-name-tag {
+      font-family: var(--font-title);
+      font-size: 0.9rem;
+      color: #0284c7;
+      margin-bottom: 0.2rem;
+    }
+
+    .pip-message {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Right Side: 4-Step Lesson Card */
+    .lesson-card {
+      background: var(--wood-light);
+      border: 3px solid var(--wood-border);
+      border-radius: 24px;
+      padding: 1.45rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2px dashed var(--wood-border);
+      padding-bottom: 0.85rem;
+    }
+
+    .step-badge {
+      background: #dcfce7;
+      color: var(--leaf-dark);
+      font-family: var(--font-title);
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 2px solid #86efac;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .step-pip {
+      width: 26px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      transition: all 0.25s ease;
+    }
+
+    .step-pip.active {
+      background: var(--ocean);
+      width: 36px;
+    }
+
+    .step-pip.completed {
+      background: var(--leaf-green);
+    }
+
+    .lesson-title {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      color: var(--wood-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .lesson-body-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    /* Word Helper Pills (Step 1) */
+    .word-helpers {
+      margin-top: 1rem;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 0.9rem;
+    }
+
+    .word-helpers-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      margin-bottom: 0.55rem;
+    }
+
+    .helper-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .word-pill {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .word-pill:hover, .word-pill.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .word-definition-box {
+      margin-top: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      font-size: 0.94rem;
+      color: #713f12;
+      line-height: 1.45;
+    }
+
+    /* Step 2: Code Showcase & Callouts */
+    .code-showcase-box {
+      background: #1e293b;
+      color: #f8fafc;
+      font-family: var(--font-code);
+      font-size: 1.15rem;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      margin: 0.85rem 0;
+      border: 3px solid #334155;
+      letter-spacing: 0.02em;
+    }
+
+    .tok-cmd { color: #38bdf8; }
+    .tok-str { color: #4ade80; }
+    .tok-pun { color: #f472b6; }
+
+    .anatomy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .anatomy-item {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .anatomy-code {
+      font-family: var(--font-code);
+      font-weight: 600;
+      background: #f1f5f9;
+      padding: 0.2rem 0.55rem;
+      border-radius: 8px;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    /* Step 3: Beginner-Friendly Code Editor */
+    .task-prompt-box {
+      background: #ffffff;
+      border: 2px solid #86efac;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .editor-shell {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #334155;
+      background: #1e293b;
+    }
+
+    .editor-top-strip {
+      background: #0f172a;
+      padding: 0.45rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-family: var(--font-code);
+      font-size: 0.78rem;
+    }
+
+    .editor-input-row {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .editor-gutter {
+      padding: 0.9rem 0.65rem;
+      background: #162032;
+      color: #64748b;
+      font-family: var(--font-code);
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: right;
+      user-select: none;
+    }
+
+    #beginner-editor {
+      flex: 1;
+      width: 100%;
+      min-height: 105px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 0.9rem;
+      font-family: var(--font-code);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      caret-color: #38bdf8;
+    }
+
+    .editor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .hint-drawer {
+      margin-top: 0.75rem;
+      background: #fef9c3;
+      border: 2px solid #fde047;
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      color: #713f12;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .hint-drawer.open {
+      display: block;
+      animation: softPop 0.25s ease;
+    }
+
+    .feedback-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback-box.gentle-error {
+      display: block;
+      background: #fff1f2;
+      border: 2px solid #fda4af;
+      color: #9f1239;
+    }
+
+    /* Step 4: Result & Reward Card */
+    .output-screen-box {
+      background: #0f172a;
+      color: #4ade80;
+      font-family: var(--font-code);
+      font-size: 1.15rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      border: 3px solid #334155;
+      margin: 0.75rem 0;
+    }
+
+    .reward-card {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 0.65rem;
+    }
+
+    .reward-shell-icon {
+      font-size: 2.3rem;
+      background: #ffffff;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Step Footer Navigation */
+    .step-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 2px dashed var(--wood-border);
+      padding-top: 0.9rem;
+    }
+
+    /* =====================================================================
+       MODAL FOR INSPECTING SEPARATE FILES (INDEX.HTML / STYLE.CSS / SCRIPT.JS)
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 3px solid var(--wood-border);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      padding: 1.35rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .file-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .file-tab {
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: var(--font-code);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .file-tab.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+
+    .file-preview-pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      padding: 1rem;
+      border-radius: 14px;
+      max-height: 310px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 880px) {
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       TOP NAVIGATION & FRIENDLY PROGRESS BAR
+       ===================================================================== -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <div class="brand-badge">🏝️</div>
+      <div class="brand-title">JavaScript Island</div>
+    </div>
+
+    <div class="progress-pill">
+      <span>Island Progress:</span>
+      <div id="island-progress-dots" class="progress-dots" title="1 of 8 locations unlocked"></div>
+      <span id="shell-badge-pill" style="display: none; color: #b45309;">🐚 First Spark Shell</span>
+    </div>
+
+    <div class="nav-actions">
+      <button id="btn-view-map" class="cozy-btn btn-warm btn-sm">🗺️ Island Map</button>
+      <button id="btn-inspect-files" class="cozy-btn btn-ghost btn-sm" title="See how index.html, style.css, and script.js are organized">📁 Project Files</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ===================================================================
+         VIEW 1: LOW-POLY ISLAND WORLD MAP (8 LOCATIONS)
+         =================================================================== -->
+    <section id="view-map" class="view-section active">
+      <div class="map-card">
+        <div class="map-intro">
+          <div>
+            <h1>Welcome to JavaScript Island!</h1>
+            <p>Click <strong>Location 1: Welcome Beach</strong> to meet Pip and start your first cozy coding adventure.</p>
+          </div>
+          <button id="btn-jump-beach" class="cozy-btn btn-primary">
+            🏖️ Go to Welcome Beach
+          </button>
+        </div>
+
+        <!-- Low-Poly Colorful SVG Island Inspired by Cozy Polygonal Worlds -->
+        <div class="island-svg-frame">
+          <svg viewBox="0 0 960 470" aria-label="Low-Poly JavaScript Island Map">
+            <!-- Soft Low-Poly Clouds -->
+            <g fill="#ffffff" opacity="0.92">
+              <polygon points="90,75 125,48 175,52 200,82 150,95 100,90" />
+              <polygon points="125,48 175,52 150,95" fill="#f1f5f9" />
+              <polygon points="730,68 770,40 825,45 850,76 795,88 745,84" />
+              <polygon points="770,40 825,45 795,88" fill="#f1f5f9" />
+            </g>
+
+            <!-- Cozy Sailboat on the Water -->
+            <g transform="translate(815, 165)">
+              <polygon points="0,28 58,28 46,42 12,42" fill="#f472b6" />
+              <polygon points="28,0 28,25 6,25" fill="#ffffff" />
+              <polygon points="31,3 31,25 50,25" fill="#e0f2fe" />
+            </g>
+
+            <!-- Ocean Foam Rings around Island -->
+            <ellipse cx="480" cy="365" rx="395" ry="72" fill="rgba(255,255,255,0.28)" />
+            <ellipse cx="480" cy="365" rx="355" ry="56" fill="#fde68a" />
+
+            <!-- Low-Poly Mountain Peak (Location 8: Function Peak) -->
+            <polygon points="480,45 355,215 605,215" fill="#94a3b8" />
+            <polygon points="480,45 480,215 605,215" fill="#64748b" />
+            <!-- Snow Cap -->
+            <polygon points="480,45 432,110 462,102 480,118 502,100 528,110" fill="#ffffff" />
+
+            <!-- Low-Poly Lush Green Island Terraces -->
+            <polygon points="145,335 230,210 385,225 320,355" fill="#4ade80" />
+            <polygon points="320,355 385,225 565,220 625,355" fill="#22c55e" />
+            <polygon points="565,220 735,205 815,335 625,355" fill="#16a34a" />
+            <polygon points="230,210 355,155 480,195 385,225" fill="#86efac" />
+            <polygon points="480,195 605,155 735,205 565,220" fill="#4ade80" />
+
+            <!-- Waterfall on Left Cliff -->
+            <polygon points="195,295 222,295 214,415 186,415" fill="#38bdf8" />
+            <ellipse cx="200" cy="415" rx="22" ry="7" fill="#e0f2fe" />
+
+            <!-- Cute Low-Poly Pine & Round Trees -->
+            <g fill="#15803d">
+              <polygon points="275,180 262,212 288,212" />
+              <polygon points="335,142 322,174 348,174" />
+              <polygon points="645,148 632,180 658,180" />
+              <polygon points="755,245 740,282 770,282" />
+            </g>
+
+            <!-- Dashed Adventure Trail Connecting All 8 Locations -->
+            <path d="M 235,345 Q 290,295 340,285 T 455,275 T 575,290 T 695,270 T 655,195 T 555,145 T 480,105"
+                  fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="8 8" opacity="0.85" />
+
+            <!-- =============================================================
+                 LOCATION 1: WELCOME BEACH (ACTIVE & PLAYABLE!)
+                 ============================================================= -->
+            <g id="pin-loc-1" class="map-pin" transform="translate(225, 340)">
+              <circle class="pin-pulse" cx="0" cy="0" r="28" fill="#38bdf8" />
+              <circle cx="0" cy="0" r="20" fill="#0284c7" stroke="#ffffff" stroke-width="3" />
+              <text x="0" y="6" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">1</text>
+              <rect x="-78" y="25" width="156" height="28" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+              <text x="0" y="43" text-anchor="middle" fill="#0369a1" font-family="Nunito, sans-serif" font-weight="800" font-size="12">🏖️ 1. Welcome Beach</text>
+            </g>
+
+            <!-- =============================================================
+                 LOCATIONS 2 TO 8 (VISIBLY LOCKED JOURNEY AHEAD)
+                 ============================================================= -->
+            <!-- Location 2: Variable Valley -->
+            <g id="pin-loc-2" class="map-pin locked" data-name="2. Variable Valley" transform="translate(345, 285)">
+              <circle cx="0" cy="0" r="17" fill="#64748b" stroke="#e2e8f0" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12">🔒</text>
+              <rect x="-64" y="21" width="128" height="22" rx="11" fill="rgba(255,255,255,0.9)" />
+              <text x="0" y="36" text-anchor="middle" fill="#475569" font-weight="700" font-size="11">2. Variable Valley</text>
+            </g>
+
+            <!-- Location 3: Type Tidepool -->
+            <g id="pin-loc-3" class="map-pin locked" data-name="3. Type Tidepool" transform="translate(465, 285)">
+              <circle cx="0" cy="0" r="17" fill="#64748b" stroke="#e2e8f0" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12">🔒</text>
+              <rect x="-60" y="21" width="120" height="22" rx="11" fill="rgba(255,255,255,0.9)" />
+              <text x="0" y="36" text-anchor="middle" fill="#475569" font-weight="700" font-size="11">3. Type Tidepool</text>
+            </g>
+
+            <!-- Location 4: Operator Outpost -->
+            <g id="pin-loc-4" class="map-pin locked" data-name="4. Operator Outpost" transform="translate(595, 295)">
+              <circle cx="0" cy="0" r="17" fill="#64748b" stroke="#e2e8f0" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12">🔒</text>
+              <rect x="-66" y="21" width="132" height="22" rx="11" fill="rgba(255,255,255,0.9)" />
+              <text x="0" y="36" text-anchor="middle" fill="#475569" font-weight="700" font-size="11">4. Operator Outpost</text>
+            </g>
+
+            <!-- Location 5: Decision Docks -->
+            <g id="pin-loc-5" class="map-pin locked" data-name="5. Decision Docks" transform="translate(705, 250)">
+              <circle cx="0" cy="0" r="17" fill="#64748b" stroke="#e2e8f0" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12">🔒</text>
+              <rect x="-62" y="21" width="124" height="22" rx="11" fill="rgba(255,255,255,0.9)" />
+              <text x="0" y="36" text-anchor="middle" fill="#475569" font-weight="700" font-size="11">5. Decision Docks</text>
+            </g>
+
+            <!-- Location 6: Loop Lagoon -->
+            <g id="pin-loc-6" class="map-pin locked" data-name="6. Loop Lagoon" transform="translate(635, 185)">
+              <circle cx="0" cy="0" r="17" fill="#64748b" stroke="#e2e8f0" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12">🔒</text>
+              <rect x="-56" y="21" width="112" height="22" rx="11" fill="rgba(255,255,255,0.9)" />
+              <text x="0" y="36" text-anchor="middle" fill="#475569" font-weight="700" font-size="11">6. Loop Lagoon</text>
+            </g>
+
+            <!-- Location 7: Array Archipelago -->
+            <g id="pin-loc-7" class="map-pin locked" data-name="7. Array Archipelago" transform="translate(365, 185)">
+              <circle cx="0" cy="0" r="17" fill="#64748b" stroke="#e2e8f0" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12">🔒</text>
+              <rect x="-68" y="21" width="136" height="22" rx="11" fill="rgba(255,255,255,0.9)" />
+              <text x="0" y="36" text-anchor="middle" fill="#475569" font-weight="700" font-size="11">7. Array Archipelago</text>
+            </g>
+
+            <!-- Location 8: Function Peak -->
+            <g id="pin-loc-8" class="map-pin locked" data-name="8. Function Peak" transform="translate(480, 118)">
+              <circle cx="0" cy="0" r="17" fill="#64748b" stroke="#e2e8f0" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12">🔒</text>
+              <rect x="-60" y="21" width="120" height="22" rx="11" fill="rgba(255,255,255,0.9)" />
+              <text x="0" y="36" text-anchor="middle" fill="#475569" font-weight="700" font-size="11">8. Function Peak</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="map-toast" class="map-toast">
+          <span id="map-toast-text">🤖 Pip: "Tap Location 1 (Welcome Beach) to start your first lesson!"</span>
+          <button id="btn-reset-progress" class="cozy-btn btn-ghost btn-sm" style="display: none;">Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: LOCATION 1 — WELCOME BEACH (4-STEP LESSON)
+         =================================================================== -->
+    <section id="view-lesson" class="view-section">
+      <div class="lesson-grid">
+
+        <!-- LEFT COLUMN: COZY BEACH WORLD + PIP THE POLYGONAL ROBOT -->
+        <div class="scene-card">
+          <div id="beach-viewport" class="beach-viewport">
+            <svg viewBox="0 0 460 300" aria-label="Welcome Beach with Pip the Robot and Lighthouse">
+              <!-- Warm Sun & Soft Clouds -->
+              <circle cx="72" cy="56" r="26" fill="#fde047" />
+              <polygon points="315,46 342,30 378,34 395,52 355,60 322,56" fill="#ffffff" opacity="0.9" />
+
+              <!-- Gentle Ocean Waves -->
+              <path d="M0,185 Q115,175 230,185 T460,185 L460,210 L0,210 Z" fill="#38bdf8" />
+              <path d="M0,196 Q115,188 230,196 T460,196 L460,300 L0,300 Z" fill="#fde68a" />
+
+              <!-- Wooden Lighthouse on Right Hill -->
+              <g transform="translate(335, 78)">
+                <!-- Lighthouse Light Beam (Appears on Step 4!) -->
+                <polygon class="lighthouse-beam" points="28,24 -165,-15 -165,75" fill="url(#beamGrad)" />
+                <defs>
+                  <linearGradient id="beamGrad" x1="1" y1="0.5" x2="0" y2="0.5">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Tower Base -->
+                <polygon points="14,115 44,115 38,34 20,34" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                <polygon points="17,85 41,85 39,65 19,65" fill="#f43f5e" />
+                <!-- Lantern Room -->
+                <rect x="19" y="16" width="20" height="18" rx="3" fill="#fef08a" stroke="#78350f" stroke-width="2" />
+                <polygon points="14,16 44,16 29,2" fill="#f43f5e" />
+              </g>
+
+              <!-- Welcome Banner Unfurls When Code Runs! -->
+              <g class="welcome-banner-group" transform="translate(160, 26)">
+                <rect x="0" y="0" width="165" height="36" rx="12" fill="#ffffff" stroke="#22c55e" stroke-width="3" />
+                <text id="beach-banner-text" x="82" y="23" text-anchor="middle" fill="#15803d" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">HELLO ISLAND! 🎉</text>
+              </g>
+
+              <!-- ===========================================================
+                   PIP THE CUTE PASTEL CYAN & PINK LOW-POLY ROBOT GUIDE
+                   =========================================================== -->
+              <g class="pip-body-anim">
+                <!-- Soft Ground Shadow -->
+                <ellipse cx="145" cy="264" rx="44" ry="10" fill="rgba(120, 53, 15, 0.16)" />
+
+                <!-- Cute Legs -->
+                <polygon points="126,225 138,225 135,256 123,256" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+                <polygon points="152,225 164,225 167,256 155,256" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+                <!-- Cyan Boots -->
+                <polygon points="118,252 138,252 140,262 116,262" fill="#38bdf8" />
+                <polygon points="152,252 172,252 174,262 150,262" fill="#38bdf8" />
+
+                <!-- Left Arm -->
+                <polygon points="108,180 94,205 103,210 115,186" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="98" cy="208" r="6" fill="#38bdf8" />
+
+                <!-- Right Waving Arm -->
+                <g class="pip-wave-arm">
+                  <polygon points="182,180 202,162 208,170 187,188" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+                  <circle cx="206" cy="165" r="6.5" fill="#f472b6" />
+                </g>
+
+                <!-- Polygonal Torso (Pastel White, Cyan & Pink Facets) -->
+                <polygon points="115,172 175,172 167,226 123,226" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+                <polygon points="115,172 145,196 123,226" fill="#e0f2fe" />
+                <polygon points="175,172 145,196 167,226" fill="#fce7f3" />
+                <!-- Glowing Heart Core -->
+                <polygon points="145,186 155,196 145,206 135,196" fill="#38bdf8" />
+
+                <!-- Cute Polygonal Antennas -->
+                <line x1="112" y1="108" x2="96" y2="88" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+                <polygon points="96,80 103,88 96,96 89,88" fill="#38bdf8" />
+                <line x1="178" y1="108" x2="194" y2="88" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+                <polygon points="194,80 201,88 194,96 187,88" fill="#38bdf8" />
+
+                <!-- Oversized Cute Low-Poly Head -->
+                <polygon points="112,98 178,98 196,134 176,168 114,168 94,134" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+                <!-- Top Forehead Facet -->
+                <polygon points="112,98 178,98 145,116" fill="#e0f2fe" />
+                <!-- Cheek Facets -->
+                <polygon points="94,134 114,168 118,144" fill="#fce7f3" />
+                <polygon points="196,134 176,168 172,144" fill="#fce7f3" />
+
+                <!-- Big Expressive Pastel Pink & Deep Blue Eyes -->
+                <circle cx="126" cy="134" r="16" fill="#f472b6" />
+                <circle cx="126" cy="134" r="10.5" fill="#1e1b4b" />
+                <circle cx="122" cy="130" r="3.5" fill="#ffffff" />
+
+                <circle cx="164" cy="134" r="16" fill="#f472b6" />
+                <circle cx="164" cy="134" r="10.5" fill="#1e1b4b" />
+                <circle cx="160" cy="130" r="3.5" fill="#ffffff" />
+              </g>
+
+              <!-- Confetti Burst Container (Populated via JS on Step 4) -->
+              <g id="confetti-layer"></g>
+            </svg>
+          </div>
+
+          <!-- Pip's Friendly Speech Bubble -->
+          <div class="pip-speech-box">
+            <div class="pip-mini-badge">🤖</div>
+            <div>
+              <div class="pip-name-tag">Pip — Your Island Guide</div>
+              <div id="pip-speech-text" class="pip-message">
+                Hi friend! Welcome to Welcome Beach! Ready to write your very first line of JavaScript?
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: ONE-STEP-AT-A-TIME LESSON CARD -->
+        <div class="lesson-card">
+          <div>
+            <!-- Step Indicator Header -->
+            <div class="step-header">
+              <span id="step-badge" class="step-badge">STEP 1 OF 4 — EXPLAIN</span>
+              <div class="step-dots">
+                <span id="sdot-1" class="step-pip active"></span>
+                <span id="sdot-2" class="step-pip"></span>
+                <span id="sdot-3" class="step-pip"></span>
+                <span id="sdot-4" class="step-pip"></span>
+              </div>
+            </div>
+
+            <!-- =============================================================
+                 STEP 1: EXPLAIN (PLAIN ENGLISH + WORD HELPERS)
+                 ============================================================= -->
+            <div id="step-panel-1" class="step-panel" style="margin-top: 1rem;">
+              <h2 class="lesson-title">What is JavaScript?</h2>
+              <p class="lesson-body-text">
+                Imagine giving simple step-by-step instructions to a helpful robot friend.
+                <strong>JavaScript</strong> is the language we use to tell websites and games what to do!
+                Today, we will teach Pip how to say hello to the island.
+              </p>
+
+              <div class="word-helpers">
+                <div class="word-helpers-label">💡 Tap a word to see what it means:</div>
+                <div class="helper-pills-row">
+                  <button type="button" class="word-pill active" data-word="code">Code</button>
+                  <button type="button" class="word-pill" data-word="command">Command</button>
+                  <button type="button" class="word-pill" data-word="string">String</button>
+                </div>
+                <div id="word-definition-box" class="word-definition-box">
+                  <strong>Code:</strong> Written instructions that a computer or robot can read and follow.
+                </div>
+              </div>
+            </div>
+
+            <!-- =============================================================
+                 STEP 2: SHOW (LINE-BY-LINE EXAMPLE)
+                 ============================================================= -->
+            <div id="step-panel-2" class="step-panel" style="display: none; margin-top: 1rem;">
+              <h2 class="lesson-title">How to Make Pip Speak</h2>
+              <p class="lesson-body-text">
+                In JavaScript, we use a command called <code>console.log()</code> to print a message on the screen:
+              </p>
+
+              <div class="code-showcase-box">
+                <span class="tok-cmd">console.log</span><span class="tok-pun">(</span><span class="tok-str">"Hello Island!"</span><span class="tok-pun">);</span>
+              </div>
+
+              <div class="anatomy-list">
+                <div class="anatomy-item">
+                  <span class="anatomy-code">console.log</span>
+                  <span>Tells the computer: <em>"Show this message on the screen!"</em></span>
+                </div>
+                <div class="anatomy-item">
+                  <span class="anatomy-code">( )</span>
+                  <span>Parentheses act like a basket holding what you want to say.</span>
+                </div>
+                <div class="anatomy-item">
+                  <span class="anatomy-code">"Hello Island!"</span>
+                  <span>Quotation marks wrap around words so JavaScript knows it is text.</span>
+                </div>
+                <div class="anatomy-item">
+                  <span class="anatomy-code">;</span>
+                  <span>A semicolon acts like a period <code>.</code> at the end of a sentence.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- =============================================================
+                 STEP 3: TRY (SIMPLE CODE EDITOR + FRIENDLY HINTS)
+                 ============================================================= -->
+            <div id="step-panel-3" class="step-panel" style="display: none; margin-top: 1rem;">
+              <h2 class="lesson-title">Your Turn! Greet the Island</h2>
+              <div class="task-prompt-box">
+                <strong>Your Task:</strong> Type <code>console.log("Hello!");</code> (or write your own friendly greeting inside the quotes) and press <strong>Run Code</strong>!
+              </div>
+
+              <div class="editor-shell">
+                <div class="editor-top-strip">
+                  <span>script.js</span>
+                  <span>Welcome Beach</span>
+                </div>
+                <div class="editor-input-row">
+                  <div class="editor-gutter">1<br>2<br>3</div>
+                  <textarea id="beginner-editor" spellcheck="false" autocomplete="off" placeholder='Type console.log("Hello!"); here...'>console.log("");</textarea>
+                </div>
+              </div>
+
+              <div class="editor-controls">
+                <div style="display: flex; gap: 0.5rem;">
+                  <button id="btn-run-code" type="button" class="cozy-btn btn-success">▶ Run Code</button>
+                  <button id="btn-reset-code" type="button" class="cozy-btn btn-ghost">↺ Reset</button>
+                </div>
+                <button id="btn-toggle-hint" type="button" class="cozy-btn btn-warm btn-sm">💡 Need a Hint?</button>
+              </div>
+
+              <div id="hint-drawer" class="hint-drawer">
+                <strong>Hint 1 of 2:</strong> Put your greeting words inside the quotation marks <code>""</code>, like <code>console.log("Hello Island!");</code>
+              </div>
+
+              <div id="feedback-box" class="feedback-box"></div>
+            </div>
+
+            <!-- =============================================================
+                 STEP 4: RESULT (CELEBRATION + REWARD + NEXT LOCATION)
+                 ============================================================= -->
+            <div id="step-panel-4" class="step-panel" style="display: none; margin-top: 1rem;">
+              <h2 class="lesson-title">🎉 Amazing Job, Explorer!</h2>
+              <p class="lesson-body-text">
+                Your JavaScript code worked! Look at the beach—Pip lit the lighthouse beacon and displayed your message:
+              </p>
+
+              <div id="result-output-box" class="output-screen-box">
+                &gt; Hello!
+              </div>
+
+              <div class="reward-card">
+                <div class="reward-shell-icon">🐚</div>
+                <div>
+                  <div style="font-family: var(--font-title); font-size: 1.05rem; color: #78350f;">
+                    Reward Earned: First Spark Shell!
+                  </div>
+                  <div style="font-size: 0.9rem; color: #92400e;">
+                    Location 2 (<strong>Variable Valley</strong>) is now unlocked on your Island Map!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Back / Next Step Navigation Footer -->
+          <div class="step-footer">
+            <button id="btn-prev-step" type="button" class="cozy-btn btn-ghost">← Back</button>
+            <button id="btn-next-step" type="button" class="cozy-btn btn-primary">Next Step →</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MODAL: INSPECT SEPARATE PROJECT FILES (INDEX.HTML / STYLE.CSS / SCRIPT.JS)
+       ===================================================================== -->
+  <div id="files-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-family: var(--font-title); color: var(--wood-dark);">📁 Project File Architecture</h3>
+        <button id="btn-close-files" class="cozy-btn btn-ghost btn-sm">✕ Close</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.3rem;">
+        JavaScript Island is organized into three clean, beginner-friendly files:
+      </p>
+      <div class="file-tabs">
+        <button class="file-tab active" data-file="html">index.html</button>
+        <button class="file-tab" data-file="css">style.css</button>
+        <button class="file-tab" data-file="js">script.js</button>
+      </div>
+      <pre id="file-preview-code" class="file-preview-pre"></pre>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT.JS — BEGINNER-FRIENDLY GAME LOGIC & SAFE CODE EVALUATOR
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. SAVED PROGRESS STATE (LOCALSTORAGE)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'javascript_island_save_v1';
+
+    let playerState = {
+      location1Complete: false,
+      lastGreeting: 'Hello Island!'
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          playerState = { ...playerState, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(playerState));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 2. WORD HELPER DEFINITIONS (STEP 1)
+     * =========================================================================
+     */
+    const WORD_HELPERS = {
+      code: '<strong>Code:</strong> Written instructions that a computer or robot can read and follow.',
+      command: '<strong>Command:</strong> One specific action word, like telling Pip to wave or speak.',
+      string: '<strong>String:</strong> Words or sentences wrapped inside quotation marks like <code>"Hello!"</code>.'
+    };
+
+    /**
+     * =========================================================================
+     * 3. PIP'S MESSAGES FOR EACH STEP
+     * =========================================================================
+     */
+    const PIP_STEP_MESSAGES = {
+      1: 'Hi friend! I am Pip. Tap the blue word buttons on the right if any coding word feels new!',
+      2: 'Look how neat that is! console.log("Hello Island!") tells me to say whatever is inside the quotes.',
+      3: 'Type a friendly greeting inside console.log("...") and click the green Run Code button!',
+      4: 'Woohoo! You lit up the lighthouse and earned the First Spark Shell!'
+    };
+
+    /**
+     * =========================================================================
+     * 4. BEGINNER-FRIENDLY CODE CHECKER & ERROR TRANSLATOR
+     * =========================================================================
+     */
+    function evaluateBeginnerCode(rawCode) {
+      const code = rawCode.trim();
+
+      // 1. Empty check
+      if (!code) {
+        return {
+          ok: false,
+          message: 'Oops! The editor is empty. Try typing <code>console.log("Hello!");</code> and click Run Code!'
+        };
+      }
+
+      // 2. Common beginner typo checks before running
+      if (/console\.log/i.test(code) && !code.includes('console.log')) {
+        return {
+          ok: false,
+          message: 'Almost! JavaScript is picky about uppercase and lowercase letters. Write <code>console.log</code> in all lowercase!'
+        };
+      }
+
+      if (!code.includes('console.log')) {
+        return {
+          ok: false,
+          message: 'Remember to start with the command <code>console.log("Hello!");</code> so I know to speak!'
+        };
+      }
+
+      // Check if they forgot quotes around text inside console.log(...)
+      const insideMatch = code.match(/console\.log\s*\(([^)]*)\)/);
+      if (insideMatch) {
+        const inside = insideMatch[1].trim();
+        if (!inside) {
+          return {
+            ok: false,
+            message: 'Your parentheses <code>()</code> are empty! Put a greeting in quotes inside them, like <code>"Hello!"</code>.'
+          };
+        }
+        const startsWithQuote = inside.startsWith('"') || inside.startsWith("'") || inside.startsWith('`');
+        const endsWithQuote = inside.endsWith('"') || inside.endsWith("'") || inside.endsWith('`');
+        if (!startsWithQuote || !endsWithQuote) {
+          return {
+            ok: false,
+            message: 'Words need quotation marks around both sides, like <code>"Hello!"</code>, so I know it is text!'
+          };
+        }
+      }
+
+      // 3. Safely run the code and capture console.log output
+      const capturedLogs = [];
+      const fakeConsole = {
+        log: (...args) => capturedLogs.push(args.map(String).join(' '))
+      };
+
+      try {
+        const runFn = new Function('console', `"use strict";\n${code}`);
+        runFn(fakeConsole);
+      } catch (err) {
+        // Translate raw JS syntax errors into gentle, encouraging English
+        return {
+          ok: false,
+          message: 'A small punctuation symbol is missing! Check that you have matching quotes <code>""</code> and parentheses <code>()</code> like <code>console.log("Hello!");</code>.'
+        };
+      }
+
+      if (capturedLogs.length === 0) {
+        return {
+          ok: false,
+          message: 'Hmm, nothing was printed yet. Make sure you call <code>console.log("Hello!");</code>!'
+        };
+      }
+
+      const greeting = capturedLogs[0].trim();
+      if (!greeting) {
+        return {
+          ok: false,
+          message: 'Your quotes are empty! Type a friendly word like <code>Hello!</code> inside the quotation marks.'
+        };
+      }
+
+      return {
+        ok: true,
+        output: greeting
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 5. CELEBRATION CONFETTI & VISUAL UPDATES
+     * =========================================================================
+     */
+    function spawnBeachConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      layer.innerHTML = '';
+      const colors = ['#f472b6', '#38bdf8', '#4ade80', '#facc15', '#a78bfa'];
+      for (let i = 0; i < 22; i++) {
+        const cx = 80 + Math.random() * 300;
+        const cy = 40 + Math.random() * 140;
+        const r = 4 + Math.random() * 4;
+        const color = colors[i % colors.length];
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', cx);
+        circle.setAttribute('cy', cy);
+        circle.setAttribute('r', r);
+        circle.setAttribute('fill', color);
+        layer.appendChild(circle);
+      }
+    }
+
+    function updateProgressUI() {
+      // Update 8-location dots in header
+      const dotsWrap = document.getElementById('island-progress-dots');
+      dotsWrap.innerHTML = '';
+      for (let i = 1; i <= 8; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'p-dot';
+        if (i === 1 && playerState.location1Complete) dot.classList.add('done');
+        else if (i === 1 || (i === 2 && playerState.location1Complete)) dot.classList.add('current');
+        dotsWrap.appendChild(dot);
+      }
+
+      // Show Shell Reward Badge if completed
+      const shellPill = document.getElementById('shell-badge-pill');
+      const resetBtn = document.getElementById('btn-reset-progress');
+      if (playerState.location1Complete) {
+        shellPill.style.display = 'inline';
+        resetBtn.style.display = 'inline-flex';
+        // Visually unlock Location 2 pin on the map
+        const pin2 = document.getElementById('pin-loc-2');
+        if (pin2) {
+          pin2.classList.remove('locked');
+          pin2.querySelector('circle').setAttribute('fill', '#22c55e');
+          pin2.querySelector('text').textContent = '2';
+        }
+        document.getElementById('map-toast-text').textContent =
+          '🎉 Welcome Beach complete! Location 2 (Variable Valley) is unlocked for your next adventure!';
+      } else {
+        shellPill.style.display = 'none';
+        resetBtn.style.display = 'none';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. STEP-BY-STEP LESSON NAVIGATION
+     * =========================================================================
+     */
+    let currentStep = 1;
+    let hintStep = 0;
+
+    const STEP_LABELS = {
+      1: 'STEP 1 OF 4 — EXPLAIN',
+      2: 'STEP 2 OF 4 — SHOW',
+      3: 'STEP 3 OF 4 — TRY',
+      4: 'STEP 4 OF 4 — RESULT'
+    };
+
+    function goToStep(stepNum) {
+      currentStep = Math.max(1, Math.min(4, stepNum));
+
+      // Show active step panel only (one task at a time)
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`step-panel-${i}`);
+        const pip = document.getElementById(`sdot-${i}`);
+        panel.style.display = i === currentStep ? 'block' : 'none';
+        pip.className = 'step-pip';
+        if (i < currentStep) pip.classList.add('completed');
+        if (i === currentStep) pip.classList.add('active');
+      }
+
+      document.getElementById('step-badge').textContent = STEP_LABELS[currentStep];
+      document.getElementById('pip-speech-text').textContent = PIP_STEP_MESSAGES[currentStep];
+
+      // Configure Back & Next buttons
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+
+      prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+
+      if (currentStep === 3) {
+        // On Step 3, player advances by clicking Run Code (or Next if already completed)
+        nextBtn.style.display = playerState.location1Complete ? 'inline-flex' : 'none';
+        nextBtn.textContent = 'See Result →';
+      } else if (currentStep === 4) {
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = '🗺️ Return to Island Map';
+      } else {
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = 'Next Step →';
+      }
+    }
+
+    function switchView(viewName) {
+      document.getElementById('view-map').classList.toggle('active', viewName === 'map');
+      document.getElementById('view-lesson').classList.toggle('active', viewName === 'lesson');
+    }
+
+    /**
+     * =========================================================================
+     * 7. SEPARATE FILE ARCHITECTURE VIEWER (INDEX.HTML / STYLE.CSS / SCRIPT.JS)
+     * =========================================================================
+     */
+    const FILE_PREVIEWS = {
+      html: `<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Island</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">...</header>
+  <main class="main-wrap">
+    <section id="view-map">...</section>
+    <section id="view-lesson">...</section>
+  </main>
+  <script src="script.js"><\/script>
+</body>
+</html>`,
+      css: `/* style.css */
+:root {
+  --sky-top: #7dd3fc;
+  --sand-light: #fef3c7;
+  --wood-light: #fffbeb;
+  --leaf-green: #22c55e;
+  --pip-cyan: #38bdf8;
+  --pip-pink: #f472b6;
+}
+/* Soft rounded cards, low-poly beach animations, and gentle transitions */`,
+      js: `// script.js
+// 1. Loads & saves progress with localStorage
+// 2. Controls the 4-step lesson flow (Explain -> Show -> Try -> Result)
+// 3. Evaluates beginner code and translates errors into friendly tips from Pip
+function evaluateBeginnerCode(rawCode) { ... }`
+    };
+
+    /**
+     * =========================================================================
+     * 8. WIRE UP ALL INTERACTIVE CONTROLS ON LOAD
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateProgressUI();
+
+      // If player already completed Location 1 previously, restore celebration state
+      if (playerState.location1Complete) {
+        document.getElementById('beach-viewport').classList.add('celebrating');
+        document.getElementById('beach-banner-text').textContent =
+          `${playerState.lastGreeting.toUpperCase()} 🎉`;
+        document.getElementById('result-output-box').textContent = `> ${playerState.lastGreeting}`;
+      }
+
+      // Map Navigation
+      document.getElementById('btn-view-map').addEventListener('click', () => {
+        switchView('map');
+      });
+
+      document.getElementById('btn-jump-beach').addEventListener('click', () => {
+        switchView('lesson');
+        goToStep(1);
+      });
+
+      document.getElementById('pin-loc-1').addEventListener('click', () => {
+        switchView('lesson');
+        goToStep(1);
+      });
+
+      // Clicking locked pins gives a cozy message from Pip
+      document.querySelectorAll('.map-pin.locked').forEach(pin => {
+        pin.addEventListener('click', () => {
+          if (pin.id === 'pin-loc-2' && playerState.location1Complete) {
+            document.getElementById('map-toast-text').textContent =
+              '✨ Variable Valley is unlocked! Stay tuned for Part 2 of JavaScript Island!';
+            return;
+          }
+          const locName = pin.getAttribute('data-name');
+          document.getElementById('map-toast-text').textContent =
+            `🤖 Pip: "Finish Location 1 (Welcome Beach) first to unlock ${locName}!"`;
+        });
+      });
+
+      // Word Helper Pills in Step 1
+      document.querySelectorAll('.word-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.word-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const key = pill.getAttribute('data-word');
+          document.getElementById('word-definition-box').innerHTML = WORD_HELPERS[key];
+        });
+      });
+
+      // Step Navigation Buttons
+      document.getElementById('btn-prev-step').addEventListener('click', () => {
+        goToStep(currentStep - 1);
+      });
+
+      document.getElementById('btn-next-step').addEventListener('click', () => {
+        if (currentStep === 4) {
+          switchView('map');
+        } else {
+          goToStep(currentStep + 1);
+        }
+      });
+
+      // Step 3: Hint Toggle
+      document.getElementById('btn-toggle-hint').addEventListener('click', () => {
+        const drawer = document.getElementById('hint-drawer');
+        drawer.classList.add('open');
+        hintStep = (hintStep % 2) + 1;
+        if (hintStep === 1) {
+          drawer.innerHTML =
+            '<strong>Hint 1 of 2:</strong> Put your greeting words inside the quotation marks <code>""</code>, like <code>console.log("Hello Island!");</code>';
+        } else {
+          drawer.innerHTML =
+            '<strong>Hint 2 of 2:</strong> Make sure your line looks just like this: <code>console.log("Hello!");</code> and ends with a semicolon <code>;</code>.';
+        }
+      });
+
+      // Step 3: Reset Editor
+      document.getElementById('btn-reset-code').addEventListener('click', () => {
+        document.getElementById('beginner-editor').value = 'console.log("");';
+        const fb = document.getElementById('feedback-box');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+        document.getElementById('pip-speech-text').textContent =
+          'Editor reset! Type a friendly greeting inside the quotes and press Run Code.';
+      });
+
+      // Step 3: Run Code & Celebrate in Step 4!
+      document.getElementById('btn-run-code').addEventListener('click', () => {
+        const rawCode = document.getElementById('beginner-editor').value;
+        const result = evaluateBeginnerCode(rawCode);
+        const fb = document.getElementById('feedback-box');
+
+        if (!result.ok) {
+          fb.className = 'feedback-box gentle-error';
+          fb.innerHTML = `🤖 <strong>Pip says:</strong> ${result.message}`;
+          document.getElementById('pip-speech-text').innerHTML = result.message;
+          return;
+        }
+
+        // Success! Update beach scene, save progress, and advance to Step 4
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+
+        playerState.location1Complete = true;
+        playerState.lastGreeting = result.output;
+        saveProgress();
+        updateProgressUI();
+
+        const viewport = document.getElementById('beach-viewport');
+        viewport.classList.add('celebrating');
+        document.getElementById('beach-banner-text').textContent =
+          `${result.output.slice(0, 18).toUpperCase()} 🎉`;
+        document.getElementById('result-output-box').textContent = `> ${result.output}`;
+        spawnBeachConfetti();
+
+        goToStep(4);
+      });
+
+      // Reset Progress Button on Map
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        playerState = { location1Complete: false, lastGreeting: 'Hello Island!' };
+        document.getElementById('beach-viewport').classList.remove('celebrating');
+        document.getElementById('confetti-layer').innerHTML = '';
+        document.getElementById('beginner-editor').value = 'console.log("");';
+        updateProgressUI();
+        document.getElementById('map-toast-text').textContent =
+          '🤖 Pip: "Fresh start! Tap Location 1 (Welcome Beach) whenever you are ready."';
+      });
+
+      // Project Files Modal
+      const filesModal = document.getElementById('files-modal');
+      const previewPre = document.getElementById('file-preview-code');
+      previewPre.textContent = FILE_PREVIEWS.html;
+
+      document.getElementById('btn-inspect-files').addEventListener('click', () => {
+        filesModal.classList.add('open');
+      });
+      document.getElementById('btn-close-files').addEventListener('click', () => {
+        filesModal.classList.remove('open');
+      });
+      document.querySelectorAll('.file-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.file-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          previewPre.textContent = FILE_PREVIEWS[tab.getAttribute('data-file')];
+        });
+      });
+    });
+  </script>
+</body>
+</html>
